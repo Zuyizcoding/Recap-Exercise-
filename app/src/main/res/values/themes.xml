@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AppCompat theme required by AppCompatActivity (used in MainActivity).
+         NoActionBar variant so we control the toolbar ourselves if needed. -->
+    <style name="Theme.RecapExercise" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">#1976D2</item>
+        <item name="colorPrimaryDark">#0D47A1</item>
+        <item name="colorAccent">#FF5722</item>
+    </style>
+</resources>

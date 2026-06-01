@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        FOREGROUND_SERVICE: Required for any service calling startForeground().
+        Available since API 9, mandatory to declare from API 28+.
+    -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <!--
+        FOREGROUND_SERVICE_SPECIAL_USE: Required from API 34 (Android 14) when
+        foregroundServiceType="specialUse" is declared on the service. On older
+        API levels the system simply ignores this entry.
+    -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.RecapExercise">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            BackgroundService: A started service that runs a counting loop on a
+            background thread and broadcasts progress via LocalBroadcastManager.
+            exported=false: only this app can start it.
+        -->
+        <service
+            android:name=".BackgroundService"
+            android:exported="false" />
+
+        <!--
+            ForegroundService: A started service that immediately calls
+            startForeground() and shows a persistent notification.
+            foregroundServiceType="specialUse" required for API 34+.
+            exported=false: only this app can start it.
+        -->
+        <service
+            android:name=".ForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse" />
+
+        <!--
+            BoundService: A bound service that exposes a Binder interface
+            (CountBinder) allowing the Activity to call getCount() directly.
+            exported=false: only this app can bind to it.
+        -->
+        <service
+            android:name=".BoundService"
+            android:exported="false" />
+
+    </application>
+
+</manifest>
